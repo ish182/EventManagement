@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .sidebar {
+            width: 230px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #34495e;
+            padding-top: 20px;
+            color: white;
+        }
+        .sidebar h2 {
+            text-align: center;
+            color: #ecf0f1;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            color: #ecf0f1;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .sidebar a:hover {
+            background: #2c3e50;
+            color: #fff;
+        }
+        .content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn-register {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-register:hover {
+            background-color: #1f8a4d;
+        }
+        table {
+            width: 100%;
+            margin-top: 25px;
+        }
+        table th, table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        table th {
+            background: #ecf0f1;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .logout {
+            background: #c0392b;
+            color: white;
+            padding: 10px;
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        .logout:hover {
+            background: #a93226;
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>User Panel</h2>
+    <a th:href="@{/user/dashboard}">🏠 Dashboard</a>
+    <a th:href="@{/events}">📅 View Events</a>
+    <a th:href="@{/registrations}">📝 My Registrations</a>
+
+    <!-- Logout -->
+    <a th:href="@{/logout}" class="logout">🚪 Logout</a>
+</div>
+
+<div class="content">
+    <div class="card">
+        <h1>Welcome, <span th:text="${user.name}">User</span> 👋</h1>
+        <p>Explore and register for upcoming college events.</p>
+
+        <hr>
+
+        <h2>Available Events</h2>
+        <div th:if="${#lists.isEmpty(events)}">
+            <p>No events available right now. Check back later!</p>
+        </div>
+
+        <table class="table table-bordered" th:if="${!#lists.isEmpty(events)}">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="event : ${events}">
+                <td th:text="${event.title}">Sample Event</td>
+                <td th:text="${event.date}">2025-11-10</td>
+                <td th:text="${event.location}">Auditorium</td>
+                <td>
+                    <a th:href="@{/events/register/{id}(id=${event.id})}" class="btn btn-primary">Register</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+</div>
+
+</body>
+</html>
